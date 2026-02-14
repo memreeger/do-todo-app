@@ -51,14 +51,12 @@ const TodoApp = () => {
   };
 
   const editTodo = async (id, docId, text, category, color) => {
-    // 1️⃣ State güncelle
     setTodos((prev) =>
       prev.map((todo) =>
         todo.id === id ? { ...todo, text, category, categoryColor: color } : todo
       )
     );
 
-    // 2️⃣ Firestore güncelle
     if (docId) {
       const todoRef = doc(firebaseDB, "todos", docId);
       await updateDoc(todoRef, {
@@ -100,6 +98,10 @@ const TodoApp = () => {
     if (e.key === "Enter") addTodo();
   };
 
+  // Tamamlanmış ve tamamlanmamış görevleri ayıralım
+  const completedTodos = todos.filter((todo) => todo.completed);
+  const remainingTodos = todos.filter((todo) => !todo.completed);
+
   return (
     <div className="todo-app">
       <div className="todo-container">
@@ -115,8 +117,23 @@ const TodoApp = () => {
           handleCategoryChange={handleCategoryChange}
         />
 
+        {/* Tamamlanmamış görevler */}
         <div className="todo-list">
-          {todos.map((todo) => (
+          {remainingTodos.map((todo) => (
+            <TodoItem
+              key={todo.id}
+              todo={todo}
+              editTodo={editTodo}
+              onDelete={deleteTodo}
+              toggleTodo={toggleTodo}
+              categories={categories}
+            />
+          ))}
+        </div>
+
+        {/* Tamamlanmış görevler */}
+        <div className="todo-list">
+          {completedTodos.map((todo) => (
             <TodoItem
               key={todo.id}
               todo={todo}

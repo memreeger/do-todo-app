@@ -3,6 +3,7 @@ import { EditTodoInput } from "./edit-todo-input";
 
 const TodoItem = ({ todo, editTodo, onDelete, toggleTodo, categories }) => {
   const [isEditing, setIsEditing] = useState(false);
+  
 
   return (
     <div
