@@ -132,7 +132,7 @@ const TodoApp = () => {
         </div>
 
         {/* Tamamlanmış görevler */}
-        <div className="todo-list">
+        <div className="todo-list" style={{ marginTop: '10px' }}>
           {completedTodos.map((todo) => (
             <TodoItem
               key={todo.id}
